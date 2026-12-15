@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>티티 포트폴리오 · 화면 검사</title>
+<style>
+body{margin:24px auto;padding:0 18px;max-width:1150px;background:#141321;color:#f3efff;font:16px/1.6 system-ui,sans-serif}
+h1{font-size:1.55rem}h2{font-size:1.2rem}section{margin:24px 0}.frame{overflow:hidden;background:#191627}
+iframe{display:block;border:0;transform-origin:top left}output{display:block;color:#b3f9dc;margin-bottom:10px}
+button{border:none;background:#d3bffa;color:#19132d;padding:10px 14px;border-radius:6px;font:inherit;cursor:pointer}
+</style>
+<h1>티티 포트폴리오 · 첫 화면 검사</h1>
+<p>같은 폴더에 있는 사이트의 첫 화면을 두 크기로 엽니다. 화면은 축소해 보여 주고, 측정에는 각 화면의 실제 CSS 픽셀을 사용합니다. </p>
+<button id="rerun">처음부터 다시 검사</button>
+<main></main>
+<script id="source" type="application/json">SOURCE_DATA</script>
+<script>
+function check(width, height) {
+  const section = document.createElement('section');
+  section.innerHTML = '<h2>'+width+' × '+height+'</h2><output>화면과 글꼴을 불러오는 중입니다.</output><div class="frame"></div>';
+  document.querySelector('main').append(section);
+  const frame = document.createElement('iframe');
+  frame.title = width + ' × ' + height + ' 티티 포트폴리오';
+  frame.width = width;
+  frame.height = height;
+  const box = section.querySelector('.frame');
+  const result = section.querySelector('output');
+  const resize = () => {
+    const scale = Math.min(1,box.clientWidth / width);
+    frame.style.transform = 'scale('+scale+')';
+    box.style.height = Math.ceil(height * scale)+'px';
+  };
+  window.addEventListener('resize',resize);
+  frame.onload = async () => {
+    try {
+      const doc = frame.contentDocument;
+      await doc.fonts.ready;
+      const view = frame.contentWindow;
+      const visible = node => {
+        const rect = node.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0 && rect.top >= 0 && rect.bottom <= height &&
+          rect.left >= 0 && rect.right <= doc.documentElement.clientWidth && view.getComputedStyle(node).visibility === 'visible';
+      };
+      const groups = [['소개','.hero h1, .hero p',2],['활동','.card-body h3, .card-body > p:not(.result)',6],['근거','.card-body .result',3],['티티','.character-art',3]];
+      const failures = [];
+      if(view.innerWidth!==width || view.innerHeight!==height) failures.push('뷰포트 크기 불일치');
+      for(const [label,selector,count] of groups){
+        const nodes = [...doc.querySelectorAll(selector)];
+        if(nodes.length!==count || !nodes.every(visible)) failures.push(label+' 표시 확인 필요');
+      }
+      if(![...doc.images].every(img=>img.complete && img.naturalWidth>0)) failures.push('이미지 로드 확인 필요');
+      const overflow = doc.documentElement.scrollWidth - doc.documentElement.clientWidth;
+      if(overflow>0) failures.push('가로 넘침');
+      result.textContent = (failures.length ? failures.join(' · ') : '통과 · 소개, 활동 3개, 근거 3개, 티티 전신 3개가 첫 화면 안에 있음') + ' · 가로 넘침 '+overflow+'px · 근거 하단 '+Math.ceil(Math.max(...Array.from(doc.querySelectorAll(".result"), n=>n.getBoundingClientRect().bottom)))+'px';
+      if(failures.length)result.style.color='#ffcf9e';
+    } catch (error) {result.textContent='측정 실패 · '+error.message;}
+  };
+  frame.src = 'index.html';
+  box.append(frame);
+  resize();
+}
+check(1366,768);
+check(1920,1080);
+document.getElementById('rerun').onclick=()=>location.reload();
+</script></html>

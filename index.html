@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#141820">
+  <title>Profile Terminal</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./terminal.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <h1>PROFILE <span>TERMINAL</span></h1>
+        <p>저도 누군가가 알려준 덕분에 알게 된 것들이 있어요.<br>이제는 제가 그걸 필요한 사람에게 전하고 싶어요.</p>
+        <nav aria-label="페이지 메뉴">
+          <a href="#characters">활동 기록</a>
+          <a href="#terminal">터미널</a>
+          <a href="#why">보안을 배우는 이유</a>
+          <a href="#project">만들고 싶은 서비스</a>
+        </nav>
+      </div>
+    </header>
+    <section aria-labelledby="characters">
+      <div class="section-bar"><h2 id="characters">티티를 선택해 제 이야기를 들어보세요</h2></div>
+      <div class="roster">
+        <article class="card">
+          <button class="character-pick team" type="button" data-command="team" aria-pressed="false" aria-controls="terminal-output" aria-label="팀을 이끄는 티티 선택">
+            <img class="character-art" src="./assets/titi-0.png" width="160" height="320" alt="태블릿을 들고 팀을 이끄는 티티">
+            <span class="character-label" aria-hidden="true">› team</span>
+          </button>
+          <div class="card-body">
+            <h3>팀장 자리가 비었을 때</h3>
+            <p>구독 서비스 마케팅 활동 도중 팀장이 떠났어요. 팀원들과 이야기한 뒤 제가 그 역할을 맡았어요.</p>
+            <p class="result">담당자와 소통하며 팀 발표까지 마쳤어요.</p>
+            <div class="card-actions">
+              <button type="button" data-command="team" aria-controls="terminal-output" aria-label="활동 상세 · 팀을 이끄는 티티">활동 상세 ↗</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <button class="character-pick brand" type="button" data-command="brand" aria-pressed="false" aria-controls="terminal-output" aria-label="브랜드를 기획하는 티티 선택">
+            <img class="character-art" src="./assets/titi-1.png" width="160" height="320" alt="색상 견본을 살펴보는 티티">
+            <span class="character-label" aria-hidden="true">› brand</span>
+          </button>
+          <div class="card-body">
+            <h3>고객을 직접 만났을 때</h3>
+            <p>전시장과 매장에서 고객에게 원하는 점을 물었어요. 들은 이야기를 바탕으로 브랜드의 방향을 잡았어요.</p>
+            <p class="result">그 방향에 맞춰 SNS 홍보를 진행했어요.</p>
+            <div class="card-actions">
+              <button type="button" data-command="brand" aria-controls="terminal-output" aria-label="활동 상세 · 브랜드를 기획하는 티티">활동 상세 ↗</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <button class="character-pick guide" type="button" data-command="guide" aria-pressed="false" aria-controls="terminal-output" aria-label="길을 안내하는 티티 선택">
+            <img class="character-art" src="./assets/titi-2.png" width="160" height="320" alt="지도를 들고 길을 안내하는 티티">
+            <span class="character-label" aria-hidden="true">› guide</span>
+          </button>
+          <div class="card-body">
+            <h3>낯선 도시에서 길을 물을 때</h3>
+            <p>국제 육상대회에서 외국 선수들에게 경기 시간과 숙소 가는 길을 영어로 안내했어요.</p>
+            <p class="result">2주 동안 현장에서 통역 봉사를 했어요.</p>
+            <div class="card-actions">
+              <button type="button" data-command="guide" aria-controls="terminal-output" aria-label="활동 상세 · 길을 안내하는 티티">활동 상세 ↗</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="terminal" class="terminal" aria-labelledby="terminal-heading" tabindex="-1">
+      <h2 id="terminal-heading"><span aria-hidden="true">›_</span> TERMINAL</h2>
+      <div id="terminal-output" role="status" aria-live="polite" aria-atomic="true">
+        <div id="message">team · brand · guide로 제 경험을, why로 보안을 배우는 이유를 읽어보세요.
+명령어 목록은 help를 입력하면 볼 수 있어요.</div>
+        <article class="story" id="story-team" hidden>
+          <img src="./assets/titi-0.png" width="165" height="330" alt="팀을 이끄는 티티 전신">
+          <div>
+            <h3>팀을 이끄는 티티</h3>
+            <dl>
+              <dt>먼저 팀원들과 이야기했어요</dt><dd>페이스북 대외활동에서 구독 서비스 마케팅을 준비하던 중 팀장 자리가 비었어요. 앞으로 활동을 어떻게 이어갈지 팀원들과 이야기하고, 제가 팀장 역할을 맡겠다고 설득했어요.</dd>
+              <dt>발표를 마치기까지</dt><dd>활동 담당자와 소통하면서 발표를 준비했고, 팀의 마케팅 발표까지 마쳤어요.</dd>
+              <dt>돌아보면</dt><dd>그때 제게 가장 먼저 필요했던 건 팀원들과 계속 함께할 방법을 찾는 일이었어요.</dd>
+            </dl>
+          </div>
+        </article>
+        <article class="story" id="story-brand" hidden>
+          <img src="./assets/titi-1.png" width="165" height="330" alt="브랜드를 기획하는 티티 전신">
+          <div>
+            <h3>브랜드를 기획하는 티티</h3>
+            <dl>
+              <dt>전시장과 매장에서</dt><dd>브랜드를 어떤 모습으로 소개할지 고민하면서 고객들과 직접 대화했어요. 그분들이 무엇을 원하는지 듣고 브랜딩 콘셉트를 정해 SNS 홍보에 반영했어요.</dd>
+              <dt>서비스를 기획할 때</dt><dd>B2B 유통 업무에서는 홈쇼핑과 관련된 해외 배송대행 서비스도 기획했어요.</dd>
+              <dt>제가 갖게 된 질문</dt><dd>지금은 서비스를 떠올릴 때도 먼저 생각해요. 이걸 쓰는 사람은 어떤 상황에 있고, 어디에서 막힐까?</dd>
+            </dl>
+          </div>
+        </article>
+        <article class="story" id="story-guide" hidden>
+          <img src="./assets/titi-2.png" width="165" height="330" alt="길을 안내하는 티티 전신">
+          <div>
+            <h3>길을 안내하는 티티</h3>
+            <dl>
+              <dt>경기장과 숙소 사이에서</dt><dd>대구 세계육상마스터즈 대회에서 2주 동안 영어 통역 봉사를 했어요. 외국 선수들에게 경기가 몇 시에 시작하는지, 숙소까지 어떻게 가는지 안내했어요.</dd>
+              <dt>제가 배운 것</dt><dd>누군가에게는 익숙한 길도 처음 온 사람에게는 낯설어요. 제가 알고 있는 정보 한 가지가 다른 사람에게는 당장 다음 걸음을 정하는 데 필요할 수 있다는 걸 배웠어요.</dd>
+              <dt>영어로 사람을 만난 또 다른 경험</dt><dd>신경학회에서 3일간 영어 스태프로 일했어요. 영어 말하기 성적은 <strong>OPIc IH</strong>예요.</dd>
+            </dl>
+          </div>
+        </article>
+      </div>
+      <div class="switcher" hidden>
+        <button type="button" data-command="team">팀 리더</button>
+        <button type="button" data-command="brand">브랜드 기획</button>
+        <button type="button" data-command="guide">영어 안내</button>
+        <button type="button" id="back">선택 화면으로 ↑</button>
+      </div>
+      <form>
+        <label for="command" class="sr-only">터미널 명령어</label>
+        <span class="prompt" aria-hidden="true">❯</span>
+        <input id="command" name="command" placeholder="명령어 입력" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40">
+        <button type="submit">실행 <span aria-hidden="true">↵</span></button>
+      </form>
+    </section>
+    <section class="project essay" id="why" aria-labelledby="why-heading">
+      <h2 id="why-heading">제가 보안을 배우는 이유</h2>
+      <p>팀원들과 발표를 준비하고, 매장에서 고객을 만나고, 경기장에서 선수들에게 길을 안내하면서 제가 배운 건 결국 <strong>사람을 이해하는 법</strong>이었어요.</p>
+      <p>제게는 익숙한 숙소 가는 길도 낯선 도시에 처음 온 선수에게는 당장 필요한 정보였어요. 같은 정보라도 그 사람이 어디에 있고 어떤 일을 겪고 있는지에 따라 의미가 달라진다는 걸 알게 됐어요.</p>
+      <p>저도 혼자서는 알기 어려웠던 일을 누군가가 알려준 덕분에 해결한 적이 있어요. 그래서 제가 알게 된 걸 다음 사람에게 전하는 일도 제게는 자연스러워요.</p>
+      <p>만약 누군가 내 계정에 들어왔거나 집 안의 기기를 마음대로 조작하는 것 같다면 어떨까요? 무슨 일이 벌어졌는지, 누구에게 물어봐야 할지조차 막막할 수 있어요.</p>
+      <p>그럴 때 곁에서 상황을 함께 살피고, 그 사람이 직접 할 수 있는 일을 하나씩 짚어 주고 싶어요. <strong>그게 제가 SK쉴더스에서 보안을 배우는 이유예요.</strong></p>
+    </section>
+    <section id="project" class="project essay" aria-labelledby="project-heading">
+      <div class="section-bar">
+        <h2 id="project-heading">만들고 싶은 서비스</h2>
+        <span class="project-state">아이디어 단계</span>
+      </div>
+      <h3>내 생활의 경계를 직접 정하는 보안 리모컨</h3>
+      <blockquote>“이미 내 정보가 누군가에게 알려졌다면, 지금 나는 무엇을 할 수 있을까?”</blockquote>
+      <p>개인정보가 노출된 뒤에도 내가 결정할 수 있는 일이 무엇인지 궁금했어요. 특히 집 안의 카메라처럼 생활 공간과 연결된 기기라면 누가 볼 수 있는지, 그 권한을 내가 언제든 거둘 수 있는지가 중요하다고 생각해요.</p>
+      <p>그래서 리모컨으로 전원을 켜고 끄듯, 누구나 자신의 계정과 기기에 <strong>누가 어디까지 접근할 수 있는지 확인하고 원하지 않는 공유를 직접 멈출 수 있는 앱</strong>을 구상하고 있어요.</p>
+      <details class="project-detail">
+        <summary>어떤 사람에게, 언제 필요할까요?</summary>
+        <dl>
+          <dt>집에서 쓰는 카메라에 낯선 계정이 보일 때</dt>
+          <dd>가족에게만 공유한 줄 알았던 홈 카메라에 모르는 계정이 보인다면, 어떤 계정이 영상을 볼 수 있는지 한눈에 확인하고 해당 계정의 공유만 중단할 수 있게 하고 싶어요.</dd>
+          <dt>혼자 사업을 준비할 때</dt>
+          <dd>예비 창업자와 소규모 사업자가 업무용 계정과 기기를 한곳에서 살펴보고, 어떤 설정부터 확인하면 좋을지 그 이유와 함께 알 수 있게 하고 싶어요.</dd>
+          <dt>피해를 겪고도 어디에 물어볼지 모를 때</dt>
+          <dd>언제 어떤 변화가 있었는지 정리해 두고, 필요한 내용을 본인이 골라 적절한 상담 기관에 설명할 수 있도록 돕고 싶어요.</dd>
+        </dl>
+      </details>
+      <details class="project-detail">
+        <summary>어떤 기능을 기획하고 있나요?</summary>
+        <dl>
+          <dt>보안 상태와 위험도 확인</dt>
+          <dd>연결된 기기와 공유 권한을 보여주고, 주의가 필요한 항목은 왜 그런지와 무엇부터 확인할지 쉬운 말로 설명해요.</dd>
+          <dt>변화 알림과 직접 제어</dt>
+          <dd>실시간 알림을 지원하는 기기에서 공유 대상이 바뀌면 알려주고, 사용자가 변경 내용을 확인한 뒤 공유 유지와 중단을 직접 선택할 수 있게 해요.</dd>
+          <dt>도움 요청</dt>
+          <dd>혼자 해결하기 어려울 때는 상황에 맞는 지원 창구와 상담 전에 준비할 정보를 안내해요.</dd>
+        </dl>
+      </details>
+      <details class="project-detail">
+        <summary>보안을 배우며 확인하고 싶은 것</summary>
+        <p>어떤 변화가 실제 위험을 뜻하는지, 기기마다 어디까지 확인하고 제어할 수 있는지 배우고 싶어요. 또 필요한 개인정보만 수집하면서도 사용자가 막연한 불안에 머물지 않고 다음 행동을 선택할 수 있도록 알림을 설계하고 싶어요.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
